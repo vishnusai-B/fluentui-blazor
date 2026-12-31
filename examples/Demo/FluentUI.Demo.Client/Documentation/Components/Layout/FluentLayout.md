@@ -206,6 +206,45 @@ Simply copy the code below into your Blazor **layout page** and replace the `@Bo
 </FluentLayout>
 ```
 
+## Header with search and profile links
+
+In `Components/Layout/MainLayout.razor`, replace just the **Header** item inside `FluentLayout`. This example keeps the mobile navigation button. Press Enter in the search field to search Microsoft Learn. The Profile button opens account links using the browser's popover, so it also works in a statically rendered layout.
+
+```razor
+<FluentLayoutItem Area="LayoutArea.Header" Style="gap: 0.5rem;">
+    <FluentLayoutHamburger />
+    <form role="search" action="https://learn.microsoft.com/search/" method="get"
+          style="flex: 1; min-width: 0;">
+        <input type="search" name="terms" aria-label="Search Microsoft Learn"
+               placeholder="Search Microsoft Learn" required
+               style="width: 100%; max-width: 18rem;" />
+    </form>
+    <button type="button" popovertarget="profile-links">Profile</button>
+    <nav id="profile-links" popover="auto" aria-label="Profile links">
+        <ul>
+            <li><a href="https://account.microsoft.com/">Microsoft account</a></li>
+            <li><a href="https://account.microsoft.com/privacy">Privacy dashboard</a></li>
+        </ul>
+    </nav>
+</FluentLayoutItem>
+```
+
+To use your own search or profile pages, change the form action, query parameter name, field label and links.
+
+## Footer with wrapping links
+
+Replace just the **Footer** item in the same layout. `Height="auto"` lets the footer grow when the links wrap; no change to the content or navigation area is needed.
+
+```razor
+<FluentLayoutItem Area="LayoutArea.Footer" Height="auto">
+    <nav aria-label="Resources" style="display: flex; flex-wrap: wrap; gap: 0.25rem 1rem;">
+        <a href="https://www.fluentui-blazor.net">Documentation and demos</a>
+        <a href="https://learn.microsoft.com/aspnet/core/blazor/">About Blazor</a>
+        <a href="https://github.com/microsoft/fluentui-blazor">Source code</a>
+    </nav>
+</FluentLayoutItem>
+```
+
 ## API FluentLayout
 
 {{ API Type=FluentLayout }}
